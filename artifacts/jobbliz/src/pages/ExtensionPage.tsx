@@ -21,7 +21,7 @@ export default function ExtensionPage() {
         <div>
           <h2 className="text-base font-semibold text-[#0A0A0B] mb-1">JobBliz Browser Extension</h2>
           <p className="text-sm text-[#6B7280] max-w-sm mx-auto leading-relaxed">
-            One-click autofill for job applications. Works across LinkedIn, Indeed, Greenhouse, Lever, and more.
+            Autofill job applications directly from your browser.
           </p>
         </div>
 

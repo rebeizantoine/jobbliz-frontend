@@ -59,20 +59,10 @@ export function Sidebar() {
           <NavItem href="/extension" icon={<Puzzle className="w-4 h-4" />} label="Extension" />
         </nav>
         
-        <nav className="flex flex-col gap-0.5 mb-6">
+        <nav className="flex flex-col gap-0.5 pb-6">
           <NavItem href="/settings" icon={<Settings className="w-4 h-4" />} label="Settings" />
           <NavItem href="/help" icon={<HelpCircle className="w-4 h-4" />} label="Help" />
         </nav>
-
-        <div className="px-4 pb-6 mt-auto">
-          <div className="bg-[#111318] border border-[#1E2028] p-4 rounded-md">
-            <h3 className="text-sm font-semibold text-white mb-1">Pro Plan</h3>
-            <p className="text-xs text-[#6B7280] mb-4">Unlock AI agent and insights.</p>
-            <button className="w-full py-2 bg-[#B8FF3C] hover:bg-[#a6eb36] transition-colors text-[#0A0A0B] text-xs font-semibold rounded-sm cursor-pointer">
-              Upgrade
-            </button>
-          </div>
-        </div>
       </div>
     </aside>
   );
