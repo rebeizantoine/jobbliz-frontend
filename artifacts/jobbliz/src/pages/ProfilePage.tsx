@@ -2,12 +2,15 @@ import { useState } from 'react';
 import { SocialLinkPill } from '@/components/SocialLinkPill';
 import { EducationSection } from '@/components/EducationSection';
 import { WorkExperienceSection } from '@/components/WorkExperienceSection';
-import { mockProfile } from '@/data/mockProfile';
+import { SocialLinksEditor } from '@/components/SocialLinksEditor';
+import { useGetProfile } from '@workspace/api-client-react';
 
 type TabId = 'overview' | 'experience' | 'education' | 'skills' | 'certifications';
 
 export default function ProfilePage() {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
+  const [editingSocial, setEditingSocial] = useState(false);
+  const { data: profile } = useGetProfile();
 
   const tabs: { id: TabId; label: string }[] = [
     { id: 'overview', label: 'Overview' },
@@ -16,6 +19,8 @@ export default function ProfilePage() {
     { id: 'skills', label: 'Skills' },
     { id: 'certifications', label: 'Certifications' }
   ];
+
+  const socialLinks = profile?.socialLinks ?? [];
 
   return (
     <div className="max-w-[880px] animate-in fade-in duration-500">
@@ -58,15 +63,25 @@ export default function ProfilePage() {
       </div>
 
       {/* Social Links Row */}
-      <div className="flex gap-2 mb-8">
-        {mockProfile.socialLinks.map((link) => (
-          <SocialLinkPill 
+      <div className="flex gap-2 mb-8 items-center">
+        {socialLinks.map((link) => (
+          <SocialLinkPill
             key={link.platform}
-            platform={link.platform} 
-            url={link.url} 
+            platform={link.platform}
+            url={link.url}
           />
         ))}
+        <button
+          onClick={() => setEditingSocial(true)}
+          className="text-[12px] text-[#9CA3AF] hover:text-[#0A0A0B] transition-colors px-2 py-0.5 rounded border border-dashed border-[#E4E7EC] hover:border-[#9CA3AF] cursor-pointer"
+        >
+          Edit links
+        </button>
       </div>
+
+      {editingSocial && (
+        <SocialLinksEditor onClose={() => setEditingSocial(false)} />
+      )}
 
       {/* Content Area */}
       <div className="space-y-10">

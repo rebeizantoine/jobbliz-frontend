@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: profile
+    description: Profile operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,37 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /profile:
+    get:
+      operationId: getProfile
+      tags: [profile]
+      summary: Get profile
+      description: Returns the user profile data
+      responses:
+        "200":
+          description: Profile data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+    put:
+      operationId: updateProfile
+      tags: [profile]
+      summary: Update profile
+      description: Replace the entire user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Profile"
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +66,82 @@ components:
           type: string
       required:
         - status
-
+    SocialLink:
+      type: object
+      properties:
+        platform:
+          type: string
+          enum: [linkedin, github]
+        url:
+          type: string
+      required:
+        - platform
+        - url
+    Education:
+      type: object
+      properties:
+        id:
+          type: string
+        institution:
+          type: string
+        degree:
+          type: string
+        field:
+          type: string
+        gpa:
+          type: string
+        startDate:
+          type: string
+        endDate:
+          type: string
+      required:
+        - id
+        - institution
+        - degree
+        - field
+        - startDate
+        - endDate
+    WorkExperience:
+      type: object
+      properties:
+        id:
+          type: string
+        company:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        startDate:
+          type: string
+        endDate:
+          type: string
+      required:
+        - id
+        - company
+        - title
+        - description
+        - startDate
+        - endDate
+    Profile:
+      type: object
+      properties:
+        socialLinks:
+          type: array
+          items:
+            $ref: "#/components/schemas/SocialLink"
+        education:
+          type: array
+          items:
+            $ref: "#/components/schemas/Education"
+        workExperience:
+          type: array
+          items:
+            $ref: "#/components/schemas/WorkExperience"
+        profileComplete:
+          type: boolean
+      required:
+        - socialLinks
+        - education
+        - workExperience
+        - profileComplete
