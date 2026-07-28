@@ -3,7 +3,7 @@ import { BarChart2, Pencil, Upload, ChevronRight } from 'lucide-react';
 export function InsightsPanel() {
   return (
     <aside className="w-[320px] h-screen bg-[#111318] fixed right-0 top-0 border-l border-[#1E2028] p-6 flex flex-col z-10 overflow-y-auto">
-      <h2 className="text-xs uppercase tracking-widest text-[#6B7280] font-semibold mb-6">
+      <h2 className="text-[11px] uppercase tracking-[0.14em] text-[#6B7280] font-semibold mb-6">
         Insights
       </h2>
 
@@ -15,7 +15,7 @@ export function InsightsPanel() {
           <span className="text-lg text-[#B8FF3C] font-semibold">%</span>
         </div>
         <div className="h-1 w-full bg-[#1E2028] rounded-full overflow-hidden mb-2">
-          <div className="h-full bg-[#B8FF3C] w-[86%]" />
+          <div className="h-full bg-[#B8FF3C] rounded-full w-[86%]" />
         </div>
         <p className="text-xs text-[#6B7280]">3 improvements available</p>
       </div>
@@ -28,7 +28,7 @@ export function InsightsPanel() {
           <span className="text-base text-[#6B7280] font-medium">/100</span>
         </div>
         <div className="h-1 w-full bg-[#1E2028] rounded-full overflow-hidden mb-6">
-          <div className="h-full bg-[#B8FF3C] w-[75%]" />
+          <div className="h-full bg-[#B8FF3C] rounded-full w-[75%]" />
         </div>
         <button className="w-full bg-[#B8FF3C] hover:bg-[#a6eb36] transition-colors text-[#0A0A0B] py-2.5 rounded-sm font-semibold text-sm cursor-pointer">
           Improve Profile →
