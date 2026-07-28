@@ -17,12 +17,20 @@ export function AppLayout({ children }: AppLayoutProps) {
     <div className="min-h-screen bg-[#F7F8FA]">
       <Sidebar />
       <main
-        className={`ml-[220px] ${showRightPanel ? 'mr-[320px]' : ''} min-h-screen px-10 py-8`}
+        className={`ml-[220px] ${showRightPanel ? 'xl:mr-[320px]' : ''} min-h-screen px-6 xl:px-10 py-8`}
       >
         {children}
       </main>
-      {isProfile && <InsightsPanel variant="profile" />}
-      {isExtension && <InsightsPanel variant="extension" />}
+      {isProfile && (
+        <div className="hidden xl:block">
+          <InsightsPanel variant="profile" />
+        </div>
+      )}
+      {isExtension && (
+        <div className="hidden xl:block">
+          <InsightsPanel variant="extension" />
+        </div>
+      )}
     </div>
   );
 }

@@ -110,7 +110,7 @@ export function EducationSection() {
             return (
               <div
                 key={edu.id}
-                className={`group grid grid-cols-[150px_1fr] gap-x-8 py-5 -mx-3 px-3 rounded-md transition-colors hover:bg-white ${
+                className={`group grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-x-8 gap-y-0.5 py-5 -mx-3 px-3 rounded-md transition-colors hover:bg-white ${
                   !isLast ? 'border-b border-[#E4E7EC]/60' : ''
                 }`}
               >
