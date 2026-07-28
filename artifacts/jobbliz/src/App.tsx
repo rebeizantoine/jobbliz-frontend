@@ -5,6 +5,7 @@ import NotFound from '@/pages/not-found';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 import { AppLayout } from '@/components/AppLayout';
 import ProfilePage from '@/pages/ProfilePage';
+import ExtensionPage from '@/pages/ExtensionPage';
 import PlaceholderPage from '@/pages/placeholder-page';
 
 const queryClient = new QueryClient();
@@ -17,7 +18,7 @@ function Router() {
         <Route path="/dashboard" component={() => <PlaceholderPage title="Dashboard" />} />
         <Route path="/resume" component={() => <PlaceholderPage title="Resume" />} />
         <Route path="/applications" component={() => <PlaceholderPage title="Applications" />} />
-        <Route path="/extension" component={() => <PlaceholderPage title="Extension" />} />
+        <Route path="/extension" component={ExtensionPage} />
         <Route path="/profile" component={ProfilePage} />
         <Route path="/settings" component={() => <PlaceholderPage title="Settings" />} />
         <Route path="/help" component={() => <PlaceholderPage title="Help" />} />
