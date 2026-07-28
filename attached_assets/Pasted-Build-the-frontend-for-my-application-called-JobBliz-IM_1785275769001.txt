@@ -1,0 +1,435 @@
+Build the frontend for my application called JobBliz.
+
+IMPORTANT:
+I have attached reference screenshots.
+
+I want the application UI to reproduce the reference screenshots as closely as possible.
+
+Treat the screenshots as the PRIMARY DESIGN SPECIFICATION.
+
+Do NOT redesign the application.
+Do NOT create your own visual style.
+Do NOT simplify the layout.
+Do NOT change the overall structure.
+Do NOT use a generic dashboard template.
+
+I want a highly accurate recreation of the screenshots while using the branding name "JobBliz".
+
+==================================================
+TECH STACK
+==================================================
+
+Build this as:
+
+- React
+- TypeScript
+- Tailwind CSS
+- React Router
+- Lucide React icons where appropriate
+
+Create reusable components rather than putting everything into one file.
+
+Use a clean project structure such as:
+
+src/
+  components/
+    layout/
+    profile/
+    common/
+  pages/
+  services/
+  types/
+  hooks/
+  assets/
+
+==================================================
+OVERALL LAYOUT
+==================================================
+
+Reproduce the desktop dashboard shown in the screenshots.
+
+The page has THREE main areas:
+
+1. Fixed left navigation sidebar
+2. Main content area
+3. Right contextual panel
+
+There is also a thin promotional banner across the top.
+
+The design should feel nearly identical to the reference:
+
+- white background
+- very light gray separators
+- black typography
+- bright mint/green accent
+- subtle rounded cards
+- generous whitespace
+- thin borders
+- minimal shadows
+- professional SaaS dashboard appearance
+
+Do not make the UI overly rounded or overly colorful.
+
+==================================================
+TOP PROMOTIONAL BAR
+==================================================
+
+Create the thin bright lime/green promotional bar shown at the top.
+
+Example content:
+
+"Your Special offer ends in 56m 15s. Try Turbo for 7 days with extra 93% off"
+
+Center the content.
+
+Add a small circular black arrow button toward the right of the message.
+
+This can use static/mock countdown data for now.
+
+==================================================
+LEFT SIDEBAR
+==================================================
+
+Reproduce the sidebar dimensions and spacing from the screenshot.
+
+At the top:
+
+JobBliz logo/wordmark.
+
+Then navigation items:
+
+Jobs
+Resume
+Profile
+Agent
+Coaching
+Interview
+
+Profile should currently be selected.
+
+The selected item should have:
+
+- very light gray background
+- rounded rectangle
+- green-accent profile icon
+- black text
+
+Interview should have a small red "NEW" badge.
+
+Near the bottom create a mint-colored:
+
+"Refer & Earn"
+
+card with text:
+
+"Invite friends or share on LinkedIn to earn extra rewards!"
+
+At the bottom add:
+
+Messages
+Feedback
+Settings
+
+Use appropriate Lucide icons.
+
+The sidebar should remain visually fixed while the central content scrolls.
+
+==================================================
+MAIN HEADER
+==================================================
+
+At the top of the main content display:
+
+PROFILE
+
+Use large bold black typography similar to the screenshot.
+
+Below it create the tab navigation:
+
+Personal
+Education
+Work Experience
+Skills
+Equal Employment
+
+Personal should initially appear active.
+
+The active tab should have a black underline.
+
+==================================================
+PERSONAL / SOCIAL LINKS
+==================================================
+
+Under the tabs create small rounded gray pills for:
+
+LinkedIn
+GitHub
+
+Example:
+
+LinkedIn:
+https://www.linkedin.com/in/antoine-rebeiz
+
+GitHub:
+https://github.com/rebeizantoine
+
+Include recognizable icons.
+
+Long URLs should truncate gracefully.
+
+==================================================
+EDUCATION SECTION
+==================================================
+
+Reproduce the Education section from the screenshots.
+
+Header:
+
+Education
+
+Place a small edit/pencil icon on the far right.
+
+Create the vertical timeline appearance.
+
+Timeline item 1:
+
+2018-01 → 2025-01
+
+CNAM
+
+Master’s, Civil Engineering in Civil Engineering
+
+3.3
+
+Timeline item 2:
+
+2023-01 → 2024-01
+
+AUF | Simplon.co
+
+Full Stack Web Development, Full Stack Web Development in Full Stack Web Development
+
+The timeline should contain:
+
+- circular timeline markers
+- thin mint/green vertical connecting line
+- gray date text
+- bold institution
+- normal degree/description text
+
+Match the spacing from the screenshot carefully.
+
+==================================================
+WORK EXPERIENCE SECTION
+==================================================
+
+Below Education add a horizontal divider and:
+
+Work Experience
+
+Add the edit icon on the right.
+
+Use the same vertical timeline visual.
+
+First example:
+
+2024-08 → 2025-02
+
+Nexus IT Solutions
+
+Full-Stack Web Developer
+
+• Built and maintained MERN stack applications, improving performance, scalability, and UI/UX consistency
+
+Add additional work experience data below it so the component supports multiple jobs.
+
+==================================================
+RIGHT PANEL
+==================================================
+
+Reproduce the right-hand panel shown in the screenshots.
+
+At the top create a mint/light-green success card.
+
+Include a green circular check icon.
+
+Text:
+
+"Great job! Your profile is complete and your extension is installed. Start applying effortlessly!"
+
+Add a large black button:
+
+Explore Jobs
+
+Below that create another white rounded card containing:
+
+Manage My Resume     >
+
+Update Linkedin URL  >
+
+Use icons on the left and chevrons on the right.
+
+The right panel should remain visually separated from the main profile content.
+
+==================================================
+RESPONSIVENESS
+==================================================
+
+The reference screenshot is the desktop design and desktop accuracy is the priority.
+
+At large desktop widths:
+
+LEFT SIDEBAR:
+approximately 250-280px
+
+MAIN CONTENT:
+flexible and largest area
+
+RIGHT PANEL:
+approximately 350-400px
+
+Do not compress the main profile unnecessarily.
+
+At smaller widths:
+- right panel may collapse or move below content
+- sidebar may become collapsible
+- preserve usability
+
+But DO NOT sacrifice desktop screenshot accuracy in order to make mobile perfect.
+
+==================================================
+COMPONENTS
+==================================================
+
+Create reusable components such as:
+
+AppLayout
+Sidebar
+TopBanner
+ProfileHeader
+ProfileTabs
+SocialLinkPill
+SectionHeader
+Timeline
+TimelineItem
+EducationSection
+WorkExperienceSection
+ProfileStatusCard
+RightProfilePanel
+ReferralCard
+
+Do not duplicate markup unnecessarily.
+
+==================================================
+DATA ARCHITECTURE
+==================================================
+
+IMPORTANT:
+
+The real application will later connect to my existing FastAPI backend.
+
+For this first implementation, use MOCK DATA only.
+
+Keep the mock data separated from presentation components so it can later be replaced by API responses.
+
+Create TypeScript interfaces/types for:
+
+Profile
+Experience
+Education
+Certification
+Skill
+Language
+Project
+
+Do not hardcode all profile data directly inside JSX.
+
+==================================================
+BACKEND THAT WILL BE CONNECTED LATER
+==================================================
+
+My backend already exists separately.
+
+Do NOT create another backend.
+Do NOT create a database.
+Do NOT create Supabase configuration.
+Do NOT implement authentication yet.
+Do NOT implement fake API endpoints.
+
+The existing backend will eventually provide endpoints similar to:
+
+GET /api/profile
+PUT /api/profile
+GET /api/profile/completion
+GET /api/profile/analysis
+POST /api/resumes/parse
+
+Authentication will use Bearer JWT tokens.
+
+For now, structure the frontend so an API service can be connected later.
+
+==================================================
+DESIGN ACCURACY REQUIREMENTS
+==================================================
+
+Compare your implementation carefully against the attached screenshots.
+
+Pay special attention to:
+
+- sidebar width
+- content width
+- right panel width
+- section spacing
+- typography sizes
+- tab spacing
+- border colors
+- timeline positioning
+- vertical green timeline lines
+- icon sizes
+- card border radius
+- top banner height
+- horizontal dividers
+- main content padding
+- right panel padding
+- overall proportions
+
+Avoid excessive shadows.
+
+Avoid gradients unless visible in the reference.
+
+Avoid giant cards.
+
+Avoid changing the green palette.
+
+Avoid generic template styling.
+
+The goal is:
+
+REFERENCE SCREENSHOT
+        ↓
+NEAR PIXEL-ACCURATE REACT IMPLEMENTATION
+
+==================================================
+FIRST DELIVERY
+==================================================
+
+For the first iteration, implement ONLY:
+
+1. Overall dashboard layout
+2. Top banner
+3. Sidebar
+4. Profile page
+5. Education section
+6. Work Experience section
+7. Right profile panel
+8. Responsive desktop behavior
+
+Use mock data.
+
+Do NOT build Jobs, Agent, Coaching, Interview, Resume generation, payments, subscriptions, or other product features yet.
+
+Navigation items other than Profile can exist visually but do not need functional pages yet.
+
+After implementation, run the application and fix all TypeScript/build errors.
+
+Do not stop after generating files. Make sure the app successfully renders.

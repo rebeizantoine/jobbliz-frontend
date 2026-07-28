@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "JobBliz"
+version = "1.0.0"
+id = "artifacts/jobbliz"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23336
+
+[services.development]
+run = "pnpm --filter @workspace/jobbliz run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/jobbliz", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/jobbliz/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23336"
+BASE_PATH = "/"
