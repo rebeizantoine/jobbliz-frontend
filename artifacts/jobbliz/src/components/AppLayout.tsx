@@ -1,6 +1,5 @@
-import { TopBanner } from './TopBanner';
 import { Sidebar } from './Sidebar';
-import { RightPanel } from './RightPanel';
+import { InsightsPanel } from './InsightsPanel';
 
 interface AppLayoutProps {
   children: React.ReactNode;
@@ -8,13 +7,12 @@ interface AppLayoutProps {
 
 export function AppLayout({ children }: AppLayoutProps) {
   return (
-    <div className="min-h-screen bg-white">
-      <TopBanner />
+    <div className="min-h-screen bg-[#F7F8FA]">
       <Sidebar />
-      <main className="ml-[250px] mr-[380px] min-h-[calc(100vh-40px)] pt-8 px-8">
+      <main className="ml-[220px] mr-[320px] min-h-screen px-10 py-8">
         {children}
       </main>
-      <RightPanel />
+      <InsightsPanel />
     </div>
   );
 }

@@ -14,14 +14,13 @@ function Router() {
     <AppLayout>
       <Switch>
         <Route path="/" component={ProfilePage} />
-        <Route path="/jobs" component={() => <PlaceholderPage title="Jobs" />} />
+        <Route path="/dashboard" component={() => <PlaceholderPage title="Dashboard" />} />
         <Route path="/resume" component={() => <PlaceholderPage title="Resume" />} />
-        <Route path="/agent" component={() => <PlaceholderPage title="Agent" />} />
-        <Route path="/coaching" component={() => <PlaceholderPage title="Coaching" />} />
-        <Route path="/interview" component={() => <PlaceholderPage title="Interview" />} />
-        <Route path="/messages" component={() => <PlaceholderPage title="Messages" />} />
-        <Route path="/feedback" component={() => <PlaceholderPage title="Feedback" />} />
+        <Route path="/applications" component={() => <PlaceholderPage title="Applications" />} />
+        <Route path="/extension" component={() => <PlaceholderPage title="Extension" />} />
+        <Route path="/profile" component={ProfilePage} />
         <Route path="/settings" component={() => <PlaceholderPage title="Settings" />} />
+        <Route path="/help" component={() => <PlaceholderPage title="Help" />} />
         <Route component={NotFound} />
       </Switch>
     </AppLayout>

@@ -1,0 +1,464 @@
+I want you to REDESIGN the current JobBliz frontend.
+
+The current version was based too closely on a reference product.
+
+DO NOT copy Jobright.
+DO NOT simply recolor the existing design.
+DO NOT use orange.
+DO NOT create a generic purple-gradient AI SaaS.
+DO NOT create a playful/cartoon job board.
+
+I want you to act as a senior SaaS product designer and create an ORIGINAL visual identity for JobBliz.
+
+==================================================
+THE PRODUCT
+==================================================
+
+JobBliz is a job-search productivity platform connected to a browser extension.
+
+The product will help users:
+
+- maintain a professional candidate profile
+- upload and parse their resume
+- autofill job applications through a browser extension
+- analyze their resume
+- understand profile completeness
+- eventually improve and accelerate job applications
+
+This should feel like a PRODUCT PEOPLE WOULD PAY FOR.
+
+The interface should communicate:
+
+FAST
+SMART
+TECHNICAL
+PREMIUM
+CONFIDENT
+MODERN
+
+JobBliz should feel more like a serious productivity tool than a traditional job board.
+
+==================================================
+DESIGN DIRECTION
+==================================================
+
+Create a distinctive visual identity.
+
+Think:
+
+high-end developer/productivity SaaS
++
+career technology
++
+AI-native workflow
+
+NOT:
+
+LinkedIn clone
+Jobright clone
+Indeed clone
+HR corporate portal
+generic admin dashboard
+
+The visual personality should be:
+
+- edgy
+- sharp
+- premium
+- minimal
+- technical
+- slightly futuristic
+- commercially polished
+
+But NOT cyberpunk.
+NOT gaming UI.
+NOT neon everywhere.
+
+==================================================
+COLOR SYSTEM
+==================================================
+
+NO ORANGE.
+
+Build around:
+
+Background:
+#F7F8FA or similarly subtle cool off-white
+
+Primary dark:
+#0A0A0B / near-black
+
+Secondary dark:
+graphite / charcoal
+
+Primary accent:
+electric lime / acid green
+
+Example direction:
+#B7FF3C
+or a similarly sophisticated electric lime
+
+Secondary accent may use a very restrained cool cyan/teal if necessary.
+
+White cards:
+#FFFFFF
+
+Borders:
+subtle cool gray
+
+Text:
+near-black primary
+muted slate/gray secondary
+
+Use the electric accent strategically.
+
+DO NOT make entire panels bright green.
+
+Accent should appear on:
+
+- active states
+- progress
+- important CTAs
+- tiny highlights
+- selected navigation
+- status indicators
+
+The product should remain mostly neutral and premium.
+
+==================================================
+JOBBLIZ BRAND IDENTITY
+==================================================
+
+Create a simple temporary JobBliz wordmark/logo treatment.
+
+Do NOT imitate Jobright's bird/logo.
+
+The JobBliz brand should feel fast.
+
+Consider a simple abstract mark based around:
+
+- forward motion
+- lightning/speed
+- application flow
+- a stylized B
+- directional geometry
+
+Keep it simple enough to eventually become a browser extension icon.
+
+Do NOT use copyrighted/company logos as the JobBliz logo.
+
+==================================================
+LAYOUT
+==================================================
+
+Keep the existing React/TypeScript architecture and working data.
+
+Redesign the UI rather than rebuilding functionality.
+
+Desktop layout:
+
+LEFT:
+compact premium navigation sidebar
+
+CENTER:
+primary workspace
+
+RIGHT:
+context/intelligence panel
+
+However, DO NOT copy the exact proportions or component arrangement from the reference.
+
+Create JobBliz's own layout.
+
+==================================================
+SIDEBAR
+==================================================
+
+Make the sidebar darker or visually stronger than the current version.
+
+I want it to establish the JobBliz identity immediately.
+
+Possible direction:
+
+near-black sidebar
+white/gray navigation labels
+electric-lime active indicator
+
+JobBliz logo at top.
+
+Navigation:
+
+Dashboard
+Profile
+Resume
+Applications
+Extension
+
+Secondary area:
+
+Settings
+Help
+
+Some pages do not exist yet.
+
+DO NOT implement their functionality.
+
+They may be visual navigation placeholders only.
+
+Profile is currently active.
+
+Avoid huge rounded navigation pills.
+
+Use restrained radius, precise spacing and strong active-state treatment.
+
+==================================================
+PROFILE PAGE
+==================================================
+
+The profile page must look substantially different from Jobright.
+
+Header area:
+
+PROFILE
+
+Add a small contextual subtitle such as:
+
+"Your career data, ready for every application."
+
+Create a compact status area near the header:
+
+Profile strength
+86%
+
+Use a sophisticated progress indicator.
+
+Do not create a giant colorful completion card.
+
+==================================================
+PROFILE NAVIGATION
+==================================================
+
+Create an original section navigation system for:
+
+Overview
+Experience
+Education
+Skills
+Certifications
+
+It can use tabs, segmented navigation, or another elegant approach.
+
+Do NOT reproduce the reference tab styling exactly.
+
+==================================================
+PROFILE CONTENT
+==================================================
+
+Instead of copying the existing long Jobright timeline exactly, design professional content sections.
+
+For Education and Experience:
+
+Use clean structured entries.
+
+Each entry should clearly show:
+
+DATE
+COMPANY / SCHOOL
+ROLE / DEGREE
+DESCRIPTION
+
+You may retain a subtle timeline concept, but redesign it.
+
+Consider:
+
+small electric-lime timeline nodes
+thin graphite/light-gray connectors
+structured content blocks
+subtle hover interaction
+
+Avoid excessive cards inside cards.
+
+The page should remain clean.
+
+==================================================
+RIGHT INTELLIGENCE PANEL
+==================================================
+
+This is important.
+
+Make the right side feel like JobBliz intelligence rather than generic profile settings.
+
+Create a panel titled something like:
+
+JOBBLIZ INSIGHTS
+
+Show:
+
+Profile Strength
+86%
+
+Resume Score
+75/100
+
+Then show a compact insight:
+
+"3 improvements available"
+
+CTA:
+
+Improve Profile
+
+Use dark/graphite styling with strategic electric-lime highlights.
+
+This should feel premium and useful.
+
+Below it create quick actions:
+
+Upload Resume
+Analyze Resume
+Edit Profile
+
+These buttons do not need full functionality yet unless already implemented.
+
+==================================================
+VISUAL DETAILS
+==================================================
+
+Use:
+
+- crisp 1px borders
+- restrained border radius
+- strong typography hierarchy
+- compact controls
+- subtle hover states
+- subtle transitions
+- careful whitespace
+- small uppercase metadata labels where appropriate
+- high information density without clutter
+
+Avoid:
+
+- excessive shadows
+- giant rounded cards
+- gradients everywhere
+- glassmorphism
+- blobs
+- cartoon illustrations
+- excessive icons
+- massive empty areas
+- generic Tailwind dashboard appearance
+
+==================================================
+TYPOGRAPHY
+==================================================
+
+Use a modern professional sans-serif.
+
+Prefer something in the direction of:
+
+Inter
+Geist
+Manrope
+
+Use strong weight contrast.
+
+Page headings should feel confident but not oversized.
+
+Small metadata can use uppercase lettering with slightly increased letter spacing.
+
+==================================================
+MICRO-INTERACTIONS
+==================================================
+
+Add restrained premium interactions:
+
+- sidebar hover
+- button hover
+- progress animation
+- tab transition
+- card/row hover
+- edit button feedback
+
+Animations should be fast and subtle.
+
+No flashy animation.
+
+==================================================
+COMMERCIAL QUALITY
+==================================================
+
+Design this as though JobBliz is launching publicly as a paid SaaS product.
+
+Ask yourself for every component:
+
+"Would this look credible on a product charging $10-$20/month?"
+
+If something looks like a bootcamp project, improve it.
+
+If something looks copied from another job platform, redesign it.
+
+If something looks like a generic AI-generated dashboard, redesign it.
+
+==================================================
+IMPORTANT ENGINEERING RULES
+==================================================
+
+DO NOT:
+
+- create another backend
+- modify my FastAPI backend
+- create a database
+- add Supabase frontend configuration
+- expose API secrets
+- implement fake authentication
+- break existing TypeScript structure
+- add unnecessary dependencies
+- implement future product features
+
+Keep mock data separated from UI components.
+
+Keep components reusable.
+
+Preserve the ability to connect to my existing FastAPI API later.
+
+==================================================
+CURRENT SCOPE
+==================================================
+
+Only redesign/build:
+
+- application shell
+- sidebar
+- profile page
+- profile navigation
+- profile information
+- education
+- experience
+- profile strength
+- resume score
+- insights panel
+- quick actions
+
+Do NOT build the rest of the product yet.
+
+==================================================
+FINAL REQUIREMENT
+==================================================
+
+Do not ask me to choose between multiple designs.
+
+Take ownership of the design direction.
+
+Create ONE cohesive JobBliz design.
+
+It should be original enough that someone familiar with Jobright would NOT look at JobBliz and think it is a clone.
+
+It should look sharper, more technical and more premium.
+
+After implementing it:
+
+1. Run the app.
+2. Fix TypeScript errors.
+3. Fix responsive/layout issues.
+4. Review the complete page visually.
+5. Refine anything that still looks generic or copied.
