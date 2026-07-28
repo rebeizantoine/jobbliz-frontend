@@ -1,0 +1,536 @@
+We are now preparing the JobBliz frontend to leave Replit and continue development locally.
+
+IMPORTANT:
+Do NOT redesign the existing UI.
+Do NOT change the approved black / off-white / electric-lime visual identity.
+Do NOT rebuild working components unnecessarily.
+Do NOT create a backend.
+Do NOT create Supabase configuration.
+Do NOT spend time making unnecessary cosmetic variations.
+
+My priority is to use the remaining development time to create a COMPLETE,
+CLEAN, PORTABLE React frontend codebase that I can push to GitHub,
+clone locally, run with npm, and continue developing in VS Code.
+
+==================================================
+TECH STACK
+==================================================
+
+The frontend must use:
+
+- React
+- TypeScript
+- React Router
+- reusable React components
+- normal frontend CSS / existing styling system
+- Vite is acceptable if this project already uses Vite
+
+Do NOT convert this to Next.js.
+
+The frontend will eventually communicate with my EXISTING external FastAPI backend.
+
+Do not implement another backend.
+
+==================================================
+FIRST: PRESERVE EXISTING WORK
+==================================================
+
+Keep the current approved JobBliz design.
+
+Preserve:
+
+- dark sidebar
+- JobBliz branding
+- off-white main workspace
+- electric-lime accent
+- current Profile design
+- current typography direction
+- current navigation
+- existing responsive behavior
+- existing components that are already good
+
+Do not perform another broad redesign.
+
+==================================================
+CREATE THE COMPLETE FRONTEND STRUCTURE
+==================================================
+
+Make sure the project has a clean structure similar to:
+
+src/
+  components/
+    layout/
+    navigation/
+    profile/
+    resume/
+    applications/
+    extension/
+    common/
+
+  pages/
+    Dashboard/
+    Profile/
+    Resume/
+    Applications/
+    Extension/
+    Settings/
+    Login/
+    Register/
+
+  services/
+    api.ts
+    authService.ts
+    profileService.ts
+    resumeService.ts
+
+  hooks/
+
+  types/
+
+  utils/
+
+  context/
+
+  assets/
+
+  styles/
+
+Create index files only where useful.
+
+Do not over-engineer the architecture.
+
+==================================================
+APPLICATION SHELL
+==================================================
+
+Create a reusable application layout.
+
+It should contain:
+
+- Sidebar
+- Main workspace
+- optional contextual right panel
+
+The right panel must be route-aware.
+
+Profile:
+show profile insights.
+
+Extension:
+show extension-related information or no panel.
+
+Settings:
+no profile insights panel.
+
+Other routes should be able to provide their own contextual panel later.
+
+Do not duplicate the entire layout in every page.
+
+==================================================
+ROUTING
+==================================================
+
+Set up React Router properly.
+
+Routes:
+
+/
+redirect appropriately
+
+/login
+/register
+
+/dashboard
+/profile
+/resume
+/applications
+/extension
+/settings
+
+Create a NotFound page.
+
+Navigation must work without full-page browser reloads.
+
+==================================================
+AUTHENTICATION FRONTEND
+==================================================
+
+Create polished JobBliz Login and Register pages matching the existing design system.
+
+Login fields:
+
+Email
+Password
+
+Register fields:
+
+First Name
+Last Name
+Email
+Password
+Confirm Password
+
+Do NOT create fake authentication logic.
+
+Create the frontend service structure required to call my FastAPI backend.
+
+Use an environment variable for the backend URL:
+
+VITE_API_BASE_URL
+
+Create:
+
+.env.example
+
+containing:
+
+VITE_API_BASE_URL=http://localhost:8000
+
+DO NOT place secrets in frontend environment variables.
+
+==================================================
+API CLIENT
+==================================================
+
+Create a centralized API client.
+
+The frontend will communicate with my FastAPI REST API.
+
+Do not hardcode localhost throughout components.
+
+Use:
+
+VITE_API_BASE_URL
+
+Provide support for Bearer authentication.
+
+The API client should be capable of attaching:
+
+Authorization: Bearer <token>
+
+Do not expose service-role keys, OpenAI keys, OpenRouter keys,
+Supabase secret keys, or backend secrets.
+
+==================================================
+AUTH SERVICE
+==================================================
+
+Create functions for:
+
+register
+login
+logout
+
+Keep API endpoint paths centralized and easy for me to modify.
+
+Store authentication state cleanly.
+
+Do not invent a second authentication provider.
+
+==================================================
+PROFILE SERVICE
+==================================================
+
+Prepare frontend functions corresponding to my existing backend capabilities:
+
+getProfile()
+updateProfile()
+getProfileCompletion()
+analyzeProfile()
+
+These should call the backend API rather than contain business logic.
+
+==================================================
+RESUME SERVICE
+==================================================
+
+Prepare:
+
+uploadResume(file)
+
+It must support PDF upload using multipart/form-data.
+
+The UI should restrict resume selection to PDF files.
+
+Display:
+
+uploading
+success
+error
+
+states.
+
+Do not parse PDFs in the browser.
+
+My FastAPI backend handles PDF extraction and AI parsing.
+
+==================================================
+PROFILE PAGE
+==================================================
+
+Preserve the approved Profile UI.
+
+Separate it into reasonable reusable components.
+
+Examples:
+
+ProfileHeader
+ProfileNavigation
+ExperienceSection
+EducationSection
+SkillsSection
+CertificationsSection
+ProfileInsights
+ProfileLinks
+
+Do not fragment tiny elements unnecessarily.
+
+Prepare the page so hardcoded data can easily be replaced by backend API data.
+
+Where reasonable, connect the service layer.
+
+Use proper loading and error states.
+
+==================================================
+RESUME PAGE
+==================================================
+
+Create a polished Resume page matching JobBliz's existing design.
+
+It should provide:
+
+Resume heading
+short description
+
+Upload Resume area
+
+Accepted format:
+PDF
+
+Upload button / drag-and-drop area
+
+Resume status area
+
+Analyze Resume action
+
+Analysis result presentation capable of displaying:
+
+overall score
+strengths
+weaknesses
+recommendations
+
+Do not invent AI analysis in the frontend.
+
+The backend provides analysis.
+
+==================================================
+APPLICATIONS PAGE
+==================================================
+
+Create the UI structure for Applications.
+
+Do NOT invent complicated application tracking functionality.
+
+Create a polished empty state explaining that applications captured through JobBliz will appear here.
+
+Prepare a reusable applications list/table component for future data.
+
+Possible columns:
+
+Company
+Position
+Status
+Date
+
+Use an empty array for now.
+
+Do not generate fake companies/applications.
+
+==================================================
+EXTENSION PAGE
+==================================================
+
+Preserve and refine the existing Extension page.
+
+Include:
+
+JobBliz Browser Extension
+short description
+Download Extension CTA
+
+Do not create a fake extension download file.
+
+The button may remain disabled or clearly configured through a future URL constant until the real extension package exists.
+
+Stats:
+
+Applications Autofilled
+Time Saved
+Extension Version
+
+Do not fabricate statistics.
+
+Use neutral empty values when data does not exist.
+
+==================================================
+DASHBOARD
+==================================================
+
+Do not leave:
+
+"This page is under construction."
+
+Create a useful but minimal dashboard shell.
+
+Include:
+
+Welcome/header area
+
+Profile Completion
+
+Resume Score
+
+Recent Applications empty state
+
+Extension status
+
+Quick Actions
+
+Use real data only when available.
+
+Otherwise show proper empty states such as:
+
+"No applications yet."
+
+Do NOT invent fake application statistics.
+
+==================================================
+SETTINGS
+==================================================
+
+Replace the under-construction screen.
+
+Create a basic Settings page UI with sections prepared for:
+
+Account
+Security
+
+Do not invent backend functionality that does not exist.
+
+Controls that are not implemented should not pretend to successfully save data.
+
+Do not show the Profile Insights sidebar on Settings.
+
+==================================================
+LOADING / ERROR / EMPTY STATES
+==================================================
+
+Create reusable components for:
+
+Loading
+Error
+Empty State
+
+The application should not crash when API data is unavailable.
+
+==================================================
+TYPESCRIPT
+==================================================
+
+Create TypeScript interfaces/types for important backend data.
+
+Examples:
+
+User
+Profile
+Experience
+Education
+Certification
+Skill
+ProfileCompletion
+ProfileAnalysis
+Application
+
+Avoid using `any` unless genuinely necessary.
+
+==================================================
+RESPONSIVE DESIGN
+==================================================
+
+Make the existing application reasonably responsive.
+
+Desktop is the primary experience.
+
+On smaller widths:
+
+- contextual right panel may disappear
+- sidebar may collapse
+- content must remain usable
+
+Do not spend excessive time creating elaborate mobile animations.
+
+==================================================
+GITHUB / LOCAL DEVELOPMENT READINESS
+==================================================
+
+This is extremely important.
+
+The final project must run OUTSIDE REPLIT.
+
+Remove unnecessary Replit-specific dependencies/configuration when safe.
+
+Do NOT rely on Replit environment features for normal frontend execution.
+
+Make sure these commands work:
+
+npm install
+npm run dev
+npm run build
+
+Create/update:
+
+.gitignore
+.env.example
+README.md
+
+.gitignore must exclude:
+
+node_modules
+dist
+.env
+.env.local
+
+README.md should explain:
+
+JobBliz frontend
+technology stack
+installation
+environment setup
+development command
+production build command
+backend API environment variable
+
+Do NOT include credentials or secrets.
+
+==================================================
+FINAL VERIFICATION
+==================================================
+
+Before finishing:
+
+1. Run TypeScript checks.
+2. Run the production build.
+3. Fix all build errors.
+4. Fix broken imports.
+5. Fix routing errors.
+6. Check for accidentally exposed secrets.
+7. Check for unnecessary Replit dependencies.
+8. Verify npm install / npm run dev structure.
+9. Verify the frontend can be developed outside Replit.
+10. Preserve the approved visual design.
+
+Do NOT keep redesigning the product after these requirements are satisfied.
+
+The highest priority is leaving me with a clean, complete React + TypeScript
+frontend repository that I own and can continue developing locally.
