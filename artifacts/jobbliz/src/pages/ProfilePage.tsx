@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { SocialLinkPill } from '@/components/SocialLinkPill';
 import { EducationSection } from '@/components/EducationSection';
 import { WorkExperienceSection } from '@/components/WorkExperienceSection';
+import { SkillsSection } from '@/components/SkillsSection';
+import { CertificationsSection } from '@/components/CertificationsSection';
 import { SocialLinksEditor } from '@/components/SocialLinksEditor';
 import { useGetProfile } from '@workspace/api-client-react';
 
@@ -88,15 +90,17 @@ export default function ProfilePage() {
         {(activeTab === 'overview' || activeTab === 'experience') && (
           <WorkExperienceSection />
         )}
-        
+
         {(activeTab === 'overview' || activeTab === 'education') && (
           <EducationSection />
         )}
 
-        {(activeTab === 'skills' || activeTab === 'certifications') && (
-          <div className="py-14 flex items-center justify-center border border-dashed border-[#E4E7EC] rounded-md bg-white">
-            <p className="text-[13px] text-[#6B7280]">No items added yet.</p>
-          </div>
+        {(activeTab === 'overview' || activeTab === 'skills') && (
+          <SkillsSection />
+        )}
+
+        {(activeTab === 'overview' || activeTab === 'certifications') && (
+          <CertificationsSection />
         )}
       </div>
     </div>

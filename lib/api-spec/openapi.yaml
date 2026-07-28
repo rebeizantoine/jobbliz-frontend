@@ -123,6 +123,39 @@ components:
         - description
         - startDate
         - endDate
+    Skill:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        category:
+          type: string
+      required:
+        - id
+        - name
+        - category
+    Certification:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        issuer:
+          type: string
+        issueDate:
+          type: string
+        expiryDate:
+          type: string
+        credentialId:
+          type: string
+      required:
+        - id
+        - name
+        - issuer
+        - issueDate
     Profile:
       type: object
       properties:
@@ -138,10 +171,20 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/WorkExperience"
+        skills:
+          type: array
+          items:
+            $ref: "#/components/schemas/Skill"
+        certifications:
+          type: array
+          items:
+            $ref: "#/components/schemas/Certification"
         profileComplete:
           type: boolean
       required:
         - socialLinks
         - education
         - workExperience
+        - skills
+        - certifications
         - profileComplete

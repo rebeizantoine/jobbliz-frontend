@@ -41,10 +41,27 @@ export interface WorkExperience {
   endDate: string;
 }
 
+export interface Skill {
+  id: string;
+  name: string;
+  category: string;
+}
+
+export interface Certification {
+  id: string;
+  name: string;
+  issuer: string;
+  issueDate: string;
+  expiryDate?: string;
+  credentialId?: string;
+}
+
 export interface Profile {
   socialLinks: SocialLink[];
   education: Education[];
   workExperience: WorkExperience[];
+  skills: Skill[];
+  certifications: Certification[];
   profileComplete: boolean;
 }
 
