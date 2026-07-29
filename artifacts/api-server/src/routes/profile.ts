@@ -1,10 +1,14 @@
 import { Router } from "express";
 import type { IRouter, Request, Response } from "express";
+import { db, profilesTable } from "@workspace/db";
+import { eq } from "drizzle-orm";
 
 const router: IRouter = Router();
 
-// In-memory profile store
-let profileStore = {
+const PROFILE_ID = 1;
+
+// Default profile data used when no row exists in the database yet
+const defaultProfile = {
   socialLinks: [
     {
       platform: "linkedin" as const,
@@ -93,11 +97,30 @@ let profileStore = {
   profileComplete: true,
 };
 
-router.get("/profile", (_req: Request, res: Response) => {
-  res.json(profileStore);
+router.get("/profile", async (_req: Request, res: Response) => {
+  try {
+    const rows = await db
+      .select()
+      .from(profilesTable)
+      .where(eq(profilesTable.id, PROFILE_ID))
+      .limit(1);
+
+    if (rows.length === 0) {
+      // Seed the default profile on first read
+      const [inserted] = await db
+        .insert(profilesTable)
+        .values({ id: PROFILE_ID, ...defaultProfile })
+        .returning();
+      res.json(toResponse(inserted));
+    } else {
+      res.json(toResponse(rows[0]));
+    }
+  } catch (err) {
+    res.status(500).json({ error: "Failed to load profile" });
+  }
 });
 
-router.put("/profile", (req: Request, res: Response) => {
+router.put("/profile", async (req: Request, res: Response) => {
   const body = req.body;
 
   if (
@@ -112,16 +135,46 @@ router.put("/profile", (req: Request, res: Response) => {
     return;
   }
 
-  profileStore = {
-    socialLinks: body.socialLinks,
-    education: body.education,
-    workExperience: body.workExperience,
-    skills: body.skills,
-    certifications: body.certifications,
-    profileComplete: body.profileComplete ?? true,
-  };
+  try {
+    const [updated] = await db
+      .insert(profilesTable)
+      .values({
+        id: PROFILE_ID,
+        socialLinks: body.socialLinks,
+        education: body.education,
+        workExperience: body.workExperience,
+        skills: body.skills,
+        certifications: body.certifications,
+        profileComplete: body.profileComplete ?? true,
+      })
+      .onConflictDoUpdate({
+        target: profilesTable.id,
+        set: {
+          socialLinks: body.socialLinks,
+          education: body.education,
+          workExperience: body.workExperience,
+          skills: body.skills,
+          certifications: body.certifications,
+          profileComplete: body.profileComplete ?? true,
+        },
+      })
+      .returning();
 
-  res.json(profileStore);
+    res.json(toResponse(updated));
+  } catch (err) {
+    res.status(500).json({ error: "Failed to save profile" });
+  }
 });
+
+function toResponse(row: typeof profilesTable.$inferSelect) {
+  return {
+    socialLinks: row.socialLinks,
+    education: row.education,
+    workExperience: row.workExperience,
+    skills: row.skills,
+    certifications: row.certifications,
+    profileComplete: row.profileComplete,
+  };
+}
 
 export default router;
