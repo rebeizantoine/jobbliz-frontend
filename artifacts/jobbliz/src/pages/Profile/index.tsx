@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { FileDown } from 'lucide-react';
 import { SocialLinkPill } from '@/components/profile/SocialLinkPill';
 import { EducationSection } from '@/components/profile/EducationSection';
 import { WorkExperienceSection } from '@/components/profile/WorkExperienceSection';
@@ -6,6 +7,7 @@ import { SkillsSection } from '@/components/profile/SkillsSection';
 import { CertificationsSection } from '@/components/profile/CertificationsSection';
 import { SocialLinksEditor } from '@/components/profile/SocialLinksEditor';
 import { useGetProfile } from '@/hooks/useProfile';
+import { exportProfileAsPDF } from '@/lib/exportPDF';
 
 type TabId = 'overview' | 'experience' | 'education' | 'skills' | 'certifications';
 
@@ -20,9 +22,20 @@ const tabs: { id: TabId; label: string }[] = [
 export default function ProfilePage() {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
   const [editingSocial, setEditingSocial] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const { data: profile } = useGetProfile();
 
   const socialLinks = profile?.socialLinks ?? [];
+
+  function handleExportPDF() {
+    if (!profile) return;
+    setExporting(true);
+    try {
+      exportProfileAsPDF(profile, 'resume.pdf');
+    } finally {
+      setExporting(false);
+    }
+  }
 
   return (
     <div className="max-w-[880px] animate-in fade-in duration-500">
@@ -33,13 +46,25 @@ export default function ProfilePage() {
           <p className="text-[13px] text-[#6B7280] mt-1">Your career data, ready for every application.</p>
         </div>
 
-        <div className="flex flex-col gap-1.5 w-[200px] shrink-0 pb-0.5">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] uppercase tracking-wider text-[#6B7280]">Profile strength</span>
-            <span className="text-xs font-semibold text-[#0A0A0B] tabular-nums">86%</span>
-          </div>
-          <div className="h-1 w-full bg-[#E4E7EC] rounded-full overflow-hidden">
-            <div className="h-full bg-[#B8FF3C] rounded-full w-[86%]" />
+        <div className="flex items-end gap-4">
+          <button
+            onClick={handleExportPDF}
+            disabled={!profile || exporting}
+            data-testid="button-export-pdf"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-semibold bg-[#B8FF3C] text-[#0A0A0B] rounded-md hover:bg-[#a5f030] transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shrink-0"
+          >
+            <FileDown className="w-3.5 h-3.5" />
+            {exporting ? 'Exporting…' : 'Export PDF'}
+          </button>
+
+          <div className="flex flex-col gap-1.5 w-[200px] shrink-0 pb-0.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] uppercase tracking-wider text-[#6B7280]">Profile strength</span>
+              <span className="text-xs font-semibold text-[#0A0A0B] tabular-nums">86%</span>
+            </div>
+            <div className="h-1 w-full bg-[#E4E7EC] rounded-full overflow-hidden">
+              <div className="h-full bg-[#B8FF3C] rounded-full w-[86%]" />
+            </div>
           </div>
         </div>
       </div>
