@@ -11,6 +11,7 @@ import DashboardPage from '@/pages/Dashboard';
 import ResumePage from '@/pages/Resume';
 import ApplicationsPage from '@/pages/Applications';
 import SettingsPage from '@/pages/Settings';
+import HelpPage from '@/pages/Help';
 import LoginPage from '@/pages/Login';
 import RegisterPage from '@/pages/Register';
 import NotFoundPage from '@/pages/NotFound';
@@ -48,7 +49,7 @@ export default function App() {
                       <Route path="applications" element={<ApplicationsPage />} />
                       <Route path="extension" element={<ExtensionPage />} />
                       <Route path="settings" element={<SettingsPage />} />
-                      <Route path="help" element={<SettingsPage />} />
+                      <Route path="help" element={<HelpPage />} />
                       <Route path="*" element={<NotFoundPage />} />
                     </Routes>
                   </AppLayout>
