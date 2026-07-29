@@ -1,0 +1,23 @@
+kind = "mobile"
+previewPath = "/mobile/"
+title = "JobBliz Mobile"
+version = "1.0.0"
+id = "artifacts/jobbliz-mobile"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/mobile/" ]
+localPort = 25896
+
+[services.development]
+run = "pnpm --filter @workspace/jobbliz-mobile run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/jobbliz-mobile", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/jobbliz-mobile", "run", "serve" ]
+
+[services.env]
+PORT = "25896"
+BASE_PATH = "/mobile/"
