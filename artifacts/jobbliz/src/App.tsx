@@ -4,6 +4,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from '@/context/AuthContext';
 import { AppLayout } from '@/components/layout/AppLayout';
+import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { setBaseUrl, setAuthTokenGetter } from '@workspace/api-client-react';
 import ProfilePage from '@/pages/Profile';
 import ExtensionPage from '@/pages/Extension';
@@ -32,27 +33,29 @@ export default function App() {
         <TooltipProvider>
           <BrowserRouter basename={base || '/'}>
             <Routes>
-              {/* Auth pages — no sidebar layout */}
+              {/* Auth pages — no sidebar layout, no protection */}
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
 
-              {/* App shell */}
+              {/* Protected app shell */}
               <Route
                 path="/*"
                 element={
-                  <AppLayout>
-                    <Routes>
-                      <Route index element={<Navigate to="/profile" replace />} />
-                      <Route path="profile" element={<ProfilePage />} />
-                      <Route path="dashboard" element={<DashboardPage />} />
-                      <Route path="resume" element={<ResumePage />} />
-                      <Route path="applications" element={<ApplicationsPage />} />
-                      <Route path="extension" element={<ExtensionPage />} />
-                      <Route path="settings" element={<SettingsPage />} />
-                      <Route path="help" element={<HelpPage />} />
-                      <Route path="*" element={<NotFoundPage />} />
-                    </Routes>
-                  </AppLayout>
+                  <ProtectedRoute>
+                    <AppLayout>
+                      <Routes>
+                        <Route index element={<Navigate to="/profile" replace />} />
+                        <Route path="profile" element={<ProfilePage />} />
+                        <Route path="dashboard" element={<DashboardPage />} />
+                        <Route path="resume" element={<ResumePage />} />
+                        <Route path="applications" element={<ApplicationsPage />} />
+                        <Route path="extension" element={<ExtensionPage />} />
+                        <Route path="settings" element={<SettingsPage />} />
+                        <Route path="help" element={<HelpPage />} />
+                        <Route path="*" element={<NotFoundPage />} />
+                      </Routes>
+                    </AppLayout>
+                  </ProtectedRoute>
                 }
               />
             </Routes>

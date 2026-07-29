@@ -1,4 +1,4 @@
-import { Link, useMatch, useLocation } from 'react-router-dom';
+import { Link, useMatch, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   User,
@@ -7,7 +7,9 @@ import {
   Puzzle,
   Settings,
   HelpCircle,
+  LogOut,
 } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
 
 interface NavItemProps {
   href: string;
@@ -38,6 +40,14 @@ function NavItem({ href, icon, label, alsoActiveFor }: NavItemProps) {
 }
 
 export function Sidebar() {
+  const { logout, user } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate('/login');
+  }
+
   return (
     <aside className="w-[220px] h-screen bg-[#0C0C0E] fixed left-0 top-0 flex flex-col z-10 border-r border-[#1E2028]">
       <div className="p-6 flex items-center gap-3">
@@ -51,7 +61,7 @@ export function Sidebar() {
         <h1 className="text-lg font-bold tracking-tight text-white">JobBliz</h1>
       </div>
 
-      <div className="flex-1 flex flex-col py-2">
+      <div className="flex-1 flex flex-col py-2 overflow-y-auto">
         <nav className="flex-1 flex flex-col gap-0.5">
           <NavItem href="/dashboard" icon={<LayoutDashboard className="w-4 h-4" />} label="Dashboard" />
           <NavItem href="/profile" icon={<User className="w-4 h-4" />} label="Profile" alsoActiveFor={['/']} />
@@ -60,10 +70,29 @@ export function Sidebar() {
           <NavItem href="/extension" icon={<Puzzle className="w-4 h-4" />} label="Extension" />
         </nav>
 
-        <nav className="flex flex-col gap-0.5 pb-6">
+        <nav className="flex flex-col gap-0.5">
           <NavItem href="/settings" icon={<Settings className="w-4 h-4" />} label="Settings" />
           <NavItem href="/help" icon={<HelpCircle className="w-4 h-4" />} label="Help" />
         </nav>
+
+        {/* User + Logout */}
+        <div className="border-t border-[#1E2028] mt-2 pt-3 pb-4 px-3">
+          {user && (
+            <div className="px-1 mb-3">
+              <p className="text-[11px] font-medium text-[#D0D5E0] truncate">
+                {user.firstName} {user.lastName}
+              </p>
+              <p className="text-[10px] text-[#5A6270] truncate mt-0.5">{user.email}</p>
+            </div>
+          )}
+          <button
+            onClick={handleLogout}
+            className="flex items-center gap-3 w-full px-1 h-[38px] rounded-md text-[#A1A8B5] hover:bg-[#1a1a22] hover:text-red-400 transition-colors cursor-pointer group"
+          >
+            <LogOut className="w-4 h-4 group-hover:text-red-400 transition-colors" />
+            <span className="text-sm font-medium">Log out</span>
+          </button>
+        </div>
       </div>
     </aside>
   );

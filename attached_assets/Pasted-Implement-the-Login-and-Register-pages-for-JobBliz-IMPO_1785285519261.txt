@@ -1,0 +1,280 @@
+Implement the Login and Register pages for JobBliz.
+
+IMPORTANT:
+
+Do NOT redesign the application.
+
+Keep the current JobBliz design system:
+
+- black/graphite shell
+- off-white workspace
+- electric-lime accent
+- modern premium SaaS appearance
+
+The Login and Register pages should feel like they belong to the existing application.
+
+==================================================
+BACKEND
+==================================================
+
+My FastAPI backend already exists.
+
+Do NOT create another backend.
+
+Do NOT create Supabase authentication.
+
+Do NOT implement Firebase.
+
+Do NOT implement Clerk.
+
+Do NOT create fake authentication.
+
+Use my existing backend.
+
+Endpoints:
+
+POST /api/auth/register
+
+POST /api/auth/login
+
+The backend returns a Bearer JWT access token.
+
+Store it in localStorage as:
+
+jb_token
+
+Use the existing API client.
+
+==================================================
+LOGIN PAGE
+==================================================
+
+Route:
+
+/login
+
+Layout:
+
+Split screen.
+
+LEFT SIDE
+
+Large JobBliz logo.
+
+Headline:
+
+Accelerate Your Job Search
+
+Short description explaining that JobBliz helps users:
+
+• manage resumes
+• analyze profiles
+• autofill applications
+• track career progress
+
+Use the existing dark premium style.
+
+RIGHT SIDE
+
+Centered login card.
+
+Fields:
+
+Email
+
+Password
+
+Remember me checkbox
+
+Forgot password link (placeholder)
+
+Large Login button
+
+Divider
+
+Link:
+
+Don't have an account?
+Create Account
+
+Validation:
+
+Required fields
+
+Disable button while submitting
+
+Show loading spinner
+
+Display backend error messages cleanly.
+
+==================================================
+REGISTER PAGE
+==================================================
+
+Route:
+
+/register
+
+Use the same layout.
+
+Fields:
+
+First Name
+
+Last Name
+
+Email
+
+Password
+
+Confirm Password
+
+Checkbox:
+
+I agree to the Terms
+
+Create Account button
+
+Below:
+
+Already have an account?
+Sign In
+
+Validate:
+
+Passwords match
+
+Required fields
+
+Email format
+
+Disable while loading
+
+Display backend validation errors.
+
+==================================================
+AFTER LOGIN
+==================================================
+
+When login succeeds:
+
+Save JWT:
+
+localStorage.setItem("jb_token", token)
+
+Redirect to:
+
+/profile
+
+==================================================
+AFTER REGISTER
+==================================================
+
+After successful registration:
+
+Automatically redirect to:
+
+/login
+
+OR automatically log in if the backend already supports it.
+
+==================================================
+AUTH CONTEXT
+==================================================
+
+Integrate the existing AuthContext.
+
+Provide:
+
+login()
+
+logout()
+
+isAuthenticated
+
+user
+
+loading
+
+Protect private routes.
+
+Unauthenticated users visiting:
+
+/profile
+/dashboard
+/resume
+/applications
+/settings
+/extension
+
+should automatically redirect to:
+
+/login
+
+==================================================
+LOGOUT
+==================================================
+
+Add Logout to the sidebar.
+
+On click:
+
+Remove:
+
+jb_token
+
+Redirect to:
+
+/login
+
+==================================================
+ERROR HANDLING
+==================================================
+
+Show backend errors inside elegant alert components.
+
+Do not use browser alert().
+
+==================================================
+LOADING STATES
+==================================================
+
+Buttons should show loading animations.
+
+Prevent duplicate submissions.
+
+==================================================
+RESPONSIVENESS
+==================================================
+
+Desktop:
+
+Beautiful split layout.
+
+Mobile:
+
+Single centered card.
+
+==================================================
+IMPORTANT
+==================================================
+
+Do NOT redesign JobBliz.
+
+Do NOT modify backend endpoints.
+
+Do NOT invent authentication providers.
+
+Do NOT create mock authentication.
+
+Use my existing FastAPI authentication system.
+
+After implementation:
+
+- run the app
+- fix TypeScript errors
+- verify login
+- verify register
+- verify protected routes
+- verify logout
+- verify build succeeds
