@@ -1,0 +1,272 @@
+import { useState } from 'react';
+import { Pencil, Plus, Trash2, X } from 'lucide-react';
+import { useGetProfile, useUpdateProfile, getGetProfileQueryKey } from '@/hooks/useProfile';
+import type { Profile, WorkExperience } from '@/hooks/useProfile';
+import { useQueryClient } from '@tanstack/react-query';
+
+const EMPTY_WORK: Omit<WorkExperience, 'id'> = {
+  company: '',
+  title: '',
+  description: '',
+  startDate: '',
+  endDate: '',
+};
+
+function generateId() {
+  return `work-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
+export function WorkExperienceSection() {
+  const queryClient = useQueryClient();
+  const { data: profile, isLoading } = useGetProfile();
+  const { mutate: updateProfile, isPending } = useUpdateProfile({
+    mutation: {
+      onSuccess: (data) => {
+        queryClient.setQueryData(getGetProfileQueryKey(), data);
+        setEditing(false);
+      },
+    },
+  });
+
+  const [editing, setEditing] = useState(false);
+  const [items, setItems] = useState<WorkExperience[]>([]);
+  const [editingItem, setEditingItem] = useState<WorkExperience | null>(null);
+
+  const workExperience = profile?.workExperience ?? [];
+
+  function openEditor() {
+    setItems(workExperience.map((w) => ({ ...w })));
+    setEditing(true);
+    setEditingItem(null);
+  }
+
+  function startNew() {
+    setEditingItem({ id: generateId(), ...EMPTY_WORK });
+  }
+
+  function startEdit(item: WorkExperience) {
+    setEditingItem({ ...item });
+  }
+
+  function saveItem() {
+    if (!editingItem) return;
+    const exists = items.some((i) => i.id === editingItem.id);
+    if (exists) {
+      setItems(items.map((i) => (i.id === editingItem.id ? editingItem : i)));
+    } else {
+      setItems([...items, editingItem]);
+    }
+    setEditingItem(null);
+  }
+
+  function removeItem(id: string) {
+    setItems(items.filter((i) => i.id !== id));
+    if (editingItem?.id === id) setEditingItem(null);
+  }
+
+  function save() {
+    if (!profile) return;
+    updateProfile({ data: { ...profile, workExperience: items } as Profile });
+  }
+
+  function cancel() {
+    setEditing(false);
+    setEditingItem(null);
+  }
+
+  if (isLoading) {
+    return (
+      <section>
+        <div className="flex items-center justify-between border-b border-[#E4E7EC] pb-2.5 mb-1">
+          <h2 className="text-[11px] uppercase tracking-[0.14em] font-semibold text-[#6B7280]">Experience</h2>
+        </div>
+        <div className="py-8 text-center text-[13px] text-[#9CA3AF]">Loading…</div>
+      </section>
+    );
+  }
+
+  return (
+    <section>
+      <div className="flex items-center justify-between border-b border-[#E4E7EC] pb-2.5 mb-1">
+        <h2 className="text-[11px] uppercase tracking-[0.14em] font-semibold text-[#6B7280]">Experience</h2>
+        <button
+          onClick={openEditor}
+          className="text-[#9CA3AF] hover:text-[#0A0A0B] transition-colors p-1 cursor-pointer"
+          data-testid="button-edit-experience"
+        >
+          <Pencil className="w-3.5 h-3.5" />
+        </button>
+      </div>
+
+      {!editing && (
+        <div className="flex flex-col">
+          {workExperience.length === 0 && (
+            <div className="py-8 text-center text-[13px] text-[#9CA3AF]">No experience added yet.</div>
+          )}
+          {workExperience.map((work, index) => {
+            const isLast = index === workExperience.length - 1;
+            return (
+              <div
+                key={work.id}
+                className={`group grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-x-8 gap-y-0.5 py-5 -mx-3 px-3 rounded-md transition-colors hover:bg-white ${
+                  !isLast ? 'border-b border-[#E4E7EC]/60' : ''
+                }`}
+              >
+                <div className="pt-0.5">
+                  <span className="text-xs text-[#9CA3AF] font-medium tabular-nums whitespace-nowrap">
+                    {work.startDate} — {work.endDate}
+                  </span>
+                </div>
+                <div>
+                  <div className="flex items-baseline gap-2.5 flex-wrap">
+                    <h3 className="text-[15px] font-semibold text-[#0A0A0B] tracking-tight">{work.company}</h3>
+                    <span className="text-[13px] font-medium text-[#6B7280]">{work.title}</span>
+                  </div>
+                  {work.description && (
+                    <ul className="mt-2 space-y-1">
+                      <li className="text-[13px] text-[#6B7280] leading-relaxed relative pl-3.5 before:content-['•'] before:absolute before:left-0 before:text-[#D1D5DB]">
+                        {work.description}
+                      </li>
+                    </ul>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {editing && (
+        <div className="mt-3 border border-[#E4E7EC] rounded-lg bg-white overflow-hidden">
+          <div className="divide-y divide-[#E4E7EC]">
+            {items.map((item) => (
+              <div key={item.id} className="flex items-center justify-between px-4 py-3 hover:bg-[#F9FAFB]">
+                <div>
+                  <p className="text-[13px] font-semibold text-[#0A0A0B]">{item.company || 'Untitled'}</p>
+                  <p className="text-xs text-[#6B7280]">{item.title} · {item.startDate} — {item.endDate}</p>
+                </div>
+                <div className="flex items-center gap-1">
+                  <button
+                    onClick={() => startEdit(item)}
+                    className="p-1.5 rounded text-[#9CA3AF] hover:text-[#0A0A0B] hover:bg-[#F3F4F6] transition-colors cursor-pointer"
+                  >
+                    <Pencil className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    onClick={() => removeItem(item.id)}
+                    className="p-1.5 rounded text-[#9CA3AF] hover:text-red-500 hover:bg-red-50 transition-colors cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+            {items.length === 0 && (
+              <div className="px-4 py-6 text-center text-[13px] text-[#9CA3AF]">No items yet. Add one below.</div>
+            )}
+          </div>
+
+          {editingItem && (
+            <div className="border-t border-[#E4E7EC] bg-[#F9FAFB] px-4 py-4 space-y-3">
+              <p className="text-[11px] uppercase tracking-wider font-semibold text-[#6B7280]">
+                {items.some(i => i.id === editingItem.id) ? 'Edit Entry' : 'New Entry'}
+              </p>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs text-[#6B7280] mb-1">Company</label>
+                  <input
+                    className="w-full text-[13px] border border-[#E4E7EC] rounded-md px-3 py-1.5 bg-white focus:outline-none focus:ring-1 focus:ring-[#B8FF3C] focus:border-[#B8FF3C]"
+                    value={editingItem.company}
+                    onChange={(e) => setEditingItem({ ...editingItem, company: e.target.value })}
+                    placeholder="Company name"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-[#6B7280] mb-1">Title</label>
+                  <input
+                    className="w-full text-[13px] border border-[#E4E7EC] rounded-md px-3 py-1.5 bg-white focus:outline-none focus:ring-1 focus:ring-[#B8FF3C] focus:border-[#B8FF3C]"
+                    value={editingItem.title}
+                    onChange={(e) => setEditingItem({ ...editingItem, title: e.target.value })}
+                    placeholder="Job title"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-[#6B7280] mb-1">Start date</label>
+                  <input
+                    className="w-full text-[13px] border border-[#E4E7EC] rounded-md px-3 py-1.5 bg-white focus:outline-none focus:ring-1 focus:ring-[#B8FF3C] focus:border-[#B8FF3C]"
+                    value={editingItem.startDate}
+                    onChange={(e) => setEditingItem({ ...editingItem, startDate: e.target.value })}
+                    placeholder="2023-01"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-[#6B7280] mb-1">End date</label>
+                  <input
+                    className="w-full text-[13px] border border-[#E4E7EC] rounded-md px-3 py-1.5 bg-white focus:outline-none focus:ring-1 focus:ring-[#B8FF3C] focus:border-[#B8FF3C]"
+                    value={editingItem.endDate}
+                    onChange={(e) => setEditingItem({ ...editingItem, endDate: e.target.value })}
+                    placeholder="2024-06"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs text-[#6B7280] mb-1">Description</label>
+                <textarea
+                  className="w-full text-[13px] border border-[#E4E7EC] rounded-md px-3 py-1.5 bg-white focus:outline-none focus:ring-1 focus:ring-[#B8FF3C] focus:border-[#B8FF3C] resize-none"
+                  rows={3}
+                  value={editingItem.description}
+                  onChange={(e) => setEditingItem({ ...editingItem, description: e.target.value })}
+                  placeholder="Describe your responsibilities and achievements"
+                />
+              </div>
+              <div className="flex gap-2">
+                <button
+                  onClick={saveItem}
+                  disabled={!editingItem.company || !editingItem.title}
+                  className="px-3 py-1.5 text-[12px] font-semibold bg-[#0A0A0B] text-white rounded-md hover:bg-[#1a1a1b] transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  {items.some(i => i.id === editingItem.id) ? 'Update' : 'Add'}
+                </button>
+                <button
+                  onClick={() => setEditingItem(null)}
+                  className="px-3 py-1.5 text-[12px] font-medium text-[#6B7280] rounded-md hover:bg-[#F3F4F6] transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
+
+          {!editingItem && (
+            <div className="border-t border-[#E4E7EC] px-4 py-3">
+              <button
+                onClick={startNew}
+                className="flex items-center gap-1.5 text-[12px] font-medium text-[#6B7280] hover:text-[#0A0A0B] transition-colors cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Add experience
+              </button>
+            </div>
+          )}
+
+          <div className="border-t border-[#E4E7EC] px-4 py-3 flex justify-end gap-2 bg-white">
+            <button
+              onClick={cancel}
+              className="flex items-center gap-1 px-3 py-1.5 text-[12px] font-medium text-[#6B7280] rounded-md border border-[#E4E7EC] hover:bg-[#F9FAFB] transition-colors cursor-pointer"
+            >
+              <X className="w-3 h-3" />
+              Cancel
+            </button>
+            <button
+              onClick={save}
+              disabled={isPending || !!editingItem}
+              className="px-4 py-1.5 text-[12px] font-semibold bg-[#B8FF3C] text-[#0A0A0B] rounded-md hover:bg-[#a5f030] transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            >
+              {isPending ? 'Saving…' : 'Save changes'}
+            </button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

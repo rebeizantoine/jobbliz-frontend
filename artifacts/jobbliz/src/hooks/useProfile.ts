@@ -1,5 +1,21 @@
-import { useGetProfile, useUpdateProfile } from '@workspace/api-client-react';
-import type { Profile } from '@workspace/api-client-react';
+/**
+ * Re-exports profile hooks from @workspace/api-client-react.
+ *
+ * Components import from this single local path so that migrating away
+ * from the workspace package only requires changing this one file.
+ */
 
-export type { Profile };
-export { useGetProfile, useUpdateProfile };
+export {
+  useGetProfile,
+  useUpdateProfile,
+  getGetProfileQueryKey,
+} from '@workspace/api-client-react';
+
+export type {
+  Profile,
+  WorkExperience,
+  Education,
+  Skill,
+  Certification,
+  SocialLink,
+} from '@workspace/api-client-react';

@@ -1,44 +1,64 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import NotFound from '@/pages/not-found';
-import { Route, Switch, Router as WouterRouter } from 'wouter';
-import { AppLayout } from '@/components/AppLayout';
-import ProfilePage from '@/pages/ProfilePage';
-import ExtensionPage from '@/pages/ExtensionPage';
-import PlaceholderPage from '@/pages/placeholder-page';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider } from '@/context/AuthContext';
+import { AppLayout } from '@/components/layout/AppLayout';
+import { setBaseUrl, setAuthTokenGetter } from '@workspace/api-client-react';
+import ProfilePage from '@/pages/Profile';
+import ExtensionPage from '@/pages/Extension';
+import DashboardPage from '@/pages/Dashboard';
+import ResumePage from '@/pages/Resume';
+import ApplicationsPage from '@/pages/Applications';
+import SettingsPage from '@/pages/Settings';
+import LoginPage from '@/pages/Login';
+import RegisterPage from '@/pages/Register';
+import NotFoundPage from '@/pages/NotFound';
+
+// Wire up the API client to the backend URL and stored token
+const apiBase = import.meta.env.VITE_API_BASE_URL as string | undefined;
+if (apiBase) setBaseUrl(apiBase);
+setAuthTokenGetter(() => localStorage.getItem('jb_token'));
 
 const queryClient = new QueryClient();
 
-function Router() {
-  return (
-    <AppLayout>
-      <Switch>
-        <Route path="/" component={ProfilePage} />
-        <Route path="/dashboard" component={() => <PlaceholderPage title="Dashboard" />} />
-        <Route path="/resume" component={() => <PlaceholderPage title="Resume" />} />
-        <Route path="/applications" component={() => <PlaceholderPage title="Applications" />} />
-        <Route path="/extension" component={ExtensionPage} />
-        <Route path="/profile" component={ProfilePage} />
-        <Route path="/settings" component={() => <PlaceholderPage title="Settings" />} />
-        <Route path="/help" component={() => <PlaceholderPage title="Help" />} />
-        <Route component={NotFound} />
-      </Switch>
-    </AppLayout>
-  );
-}
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-function App() {
+export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
+      <AuthProvider>
+        <TooltipProvider>
+          <BrowserRouter basename={base || '/'}>
+            <Routes>
+              {/* Auth pages — no sidebar layout */}
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+
+              {/* App shell */}
+              <Route
+                path="/*"
+                element={
+                  <AppLayout>
+                    <Routes>
+                      <Route index element={<Navigate to="/profile" replace />} />
+                      <Route path="profile" element={<ProfilePage />} />
+                      <Route path="dashboard" element={<DashboardPage />} />
+                      <Route path="resume" element={<ResumePage />} />
+                      <Route path="applications" element={<ApplicationsPage />} />
+                      <Route path="extension" element={<ExtensionPage />} />
+                      <Route path="settings" element={<SettingsPage />} />
+                      <Route path="help" element={<SettingsPage />} />
+                      <Route path="*" element={<NotFoundPage />} />
+                    </Routes>
+                  </AppLayout>
+                }
+              />
+            </Routes>
+          </BrowserRouter>
+          <Toaster />
+        </TooltipProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }
-
-export default App;
