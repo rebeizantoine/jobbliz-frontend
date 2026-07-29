@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import { useGetProfile, useUpdateProfile, getGetProfileQueryKey } from '@/hooks/useProfile';
 import type { Profile, SocialLink } from '@/hooks/useProfile';
 import { useQueryClient } from '@tanstack/react-query';
+import { useToast } from '@/hooks/use-toast';
 
 interface Props {
   onClose: () => void;
@@ -16,12 +17,20 @@ const PLACEHOLDERS: Record<SocialLink['platform'], string> = {
 
 export function SocialLinksEditor({ onClose }: Props) {
   const queryClient = useQueryClient();
+  const { toast } = useToast();
   const { data: profile } = useGetProfile();
   const { mutate: updateProfile, isPending } = useUpdateProfile({
     mutation: {
       onSuccess: (data) => {
         queryClient.setQueryData(getGetProfileQueryKey(), data);
         onClose();
+      },
+      onError: () => {
+        toast({
+          title: 'Could not save links',
+          description: 'Your social links could not be saved. Please check your entries and try again.',
+          variant: 'destructive',
+        });
       },
     },
   });

@@ -3,6 +3,7 @@ import { Pencil, Plus, Trash2, X } from 'lucide-react';
 import { useGetProfile, useUpdateProfile, getGetProfileQueryKey } from '@/hooks/useProfile';
 import type { Profile, WorkExperience } from '@/hooks/useProfile';
 import { useQueryClient } from '@tanstack/react-query';
+import { useToast } from '@/hooks/use-toast';
 
 const EMPTY_WORK: Omit<WorkExperience, 'id'> = {
   company: '',
@@ -18,12 +19,20 @@ function generateId() {
 
 export function WorkExperienceSection() {
   const queryClient = useQueryClient();
+  const { toast } = useToast();
   const { data: profile, isLoading } = useGetProfile();
   const { mutate: updateProfile, isPending } = useUpdateProfile({
     mutation: {
       onSuccess: (data) => {
         queryClient.setQueryData(getGetProfileQueryKey(), data);
         setEditing(false);
+      },
+      onError: () => {
+        toast({
+          title: 'Could not save changes',
+          description: 'Your experience could not be saved. Please check your entries and try again.',
+          variant: 'destructive',
+        });
       },
     },
   });

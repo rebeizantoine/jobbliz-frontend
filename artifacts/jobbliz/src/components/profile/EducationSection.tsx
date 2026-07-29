@@ -3,6 +3,7 @@ import { Pencil, Plus, Trash2, X } from 'lucide-react';
 import { useGetProfile, useUpdateProfile, getGetProfileQueryKey } from '@/hooks/useProfile';
 import type { Profile, Education } from '@/hooks/useProfile';
 import { useQueryClient } from '@tanstack/react-query';
+import { useToast } from '@/hooks/use-toast';
 
 const EMPTY_EDU: Omit<Education, 'id'> = {
   institution: '',
@@ -19,12 +20,20 @@ function generateId() {
 
 export function EducationSection() {
   const queryClient = useQueryClient();
+  const { toast } = useToast();
   const { data: profile, isLoading } = useGetProfile();
   const { mutate: updateProfile, isPending } = useUpdateProfile({
     mutation: {
       onSuccess: (data) => {
         queryClient.setQueryData(getGetProfileQueryKey(), data);
         setEditing(false);
+      },
+      onError: () => {
+        toast({
+          title: 'Could not save changes',
+          description: 'Your education could not be saved. Please check your entries and try again.',
+          variant: 'destructive',
+        });
       },
     },
   });

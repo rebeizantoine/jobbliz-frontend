@@ -2,10 +2,33 @@ import { Router } from "express";
 import type { IRouter, Request, Response } from "express";
 import { db, profilesTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
+import { UpdateProfileBody } from "@workspace/api-zod";
+import { z } from "zod";
 
 const router: IRouter = Router();
 
 const PROFILE_ID = 1;
+
+// Extend the generated schema with fields not yet in the OpenAPI spec
+const FullUpdateProfileBody = UpdateProfileBody.extend({
+  skills: z.array(
+    z.object({
+      id: z.string().min(1),
+      name: z.string().min(1),
+      category: z.string().min(1),
+    })
+  ),
+  certifications: z.array(
+    z.object({
+      id: z.string().min(1),
+      name: z.string().min(1),
+      issuer: z.string().min(1),
+      issueDate: z.string().min(1),
+      expiryDate: z.string().optional(),
+      credentialId: z.string().optional(),
+    })
+  ),
+});
 
 // Default profile data used when no row exists in the database yet
 const defaultProfile = {
@@ -121,19 +144,17 @@ router.get("/profile", async (_req: Request, res: Response) => {
 });
 
 router.put("/profile", async (req: Request, res: Response) => {
-  const body = req.body;
+  const parsed = FullUpdateProfileBody.safeParse(req.body);
 
-  if (
-    !body ||
-    !Array.isArray(body.socialLinks) ||
-    !Array.isArray(body.education) ||
-    !Array.isArray(body.workExperience) ||
-    !Array.isArray(body.skills) ||
-    !Array.isArray(body.certifications)
-  ) {
-    res.status(400).json({ error: "Invalid profile payload" });
+  if (!parsed.success) {
+    const message = parsed.error.errors
+      .map((e) => `${e.path.join(".")}: ${e.message}`)
+      .join("; ");
+    res.status(400).json({ error: `Invalid profile data — ${message}` });
     return;
   }
+
+  const body = parsed.data;
 
   try {
     const [updated] = await db
@@ -145,7 +166,7 @@ router.put("/profile", async (req: Request, res: Response) => {
         workExperience: body.workExperience,
         skills: body.skills,
         certifications: body.certifications,
-        profileComplete: body.profileComplete ?? true,
+        profileComplete: body.profileComplete,
       })
       .onConflictDoUpdate({
         target: profilesTable.id,
@@ -155,7 +176,7 @@ router.put("/profile", async (req: Request, res: Response) => {
           workExperience: body.workExperience,
           skills: body.skills,
           certifications: body.certifications,
-          profileComplete: body.profileComplete ?? true,
+          profileComplete: body.profileComplete,
         },
       })
       .returning();
